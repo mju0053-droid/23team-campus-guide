@@ -184,3 +184,20 @@
   }
 }
 .guide-index :is(#detailPanel,#dailyDetail) { margin-inline:auto; }
+
+#placesDirectory > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 18px; border:1px solid #d6e1e6; border-radius:8px;
+  background:#f5f8fa; color:#365263; font-weight:600; cursor:pointer; list-style:none;
+}
+#placesDirectory > summary::-webkit-details-marker {display:none;}
+#placesDirectory[open] > summary {margin-bottom:16px;}
+#placesDirectory[open] > summary span:last-child {transform:rotate(180deg);}
+@media (max-width:760px) {
+  #detailPanel .detail-item > h3, #dailyDetail .guide-block > h4 {
+    display:grid; place-items:center; width:fit-content; margin-inline:auto; text-align:center;
+  }
+  #detailPanel #detailTitle, #detailPanel #detailDesc,
+  #dailyDetail #dailyDetailBody > h3, #dailyDetail .daily-detail-intro {text-align:center;}
+  #detailPanel .stop-grid {display:grid; grid-template-columns:minmax(0,1fr);}
+}

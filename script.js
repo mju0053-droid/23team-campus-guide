@@ -1057,7 +1057,10 @@ function appendSearchResults(term) {
     card.addEventListener('click', () => {
       if (item.type === 'category') openCategory(item.id, entry, item.section);
       if (item.type === 'daily') openDaily(item.id, entry, item.section);
-      if (item.type === 'attraction') focusHeading(byId(item.id).querySelector('h3'));
+      if (item.type === 'attraction') {
+        byId('placesDirectory').open = true;
+        focusHeading(byId(item.id).querySelector('h3'));
+      }
     });
     list.append(card);
   }
@@ -1122,6 +1125,10 @@ document.querySelectorAll('.header-nav a[href="#categoryList"]').forEach(link =>
 
 document.querySelector('.header-nav a[href="#quick"]').addEventListener('click', () => {
   if (selectedCategory) closeCategory();
+});
+
+document.querySelector('.header-nav a[href="#localGuide"]').addEventListener('click', () => {
+  byId('placesDirectory').open = true;
 });
 
 document.querySelectorAll('.place-photo > img').forEach(image => {
